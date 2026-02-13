@@ -1,0 +1,2816 @@
+/* =============================================
+   pages.css — ページ固有のスタイル
+   ============================================= */
+
+/* ヒーローセクション
+--------------------------------------------- */
+.p-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--c-dark);
+  color: #fff;
+}
+
+.p-hero_bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1a18 0%, #2a2418 40%, #1a2018 70%, #1a1a18 100%);
+}
+
+.p-hero_texture {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M30 0v60M0 30h60' stroke='rgba(255,255,255,0.015)' stroke-width='.5'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+.p-hero_ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--f-mincho);
+  font-size: clamp(5rem, 18vw, 14rem);
+  color: rgba(255, 255, 255, 0.02);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.p-hero_content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 800px;
+}
+
+.p-hero_badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.45rem 1.4rem;
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.p-hero_title {
+  font-family: var(--f-serif);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+
+.p-hero_titleSub {
+  display: block;
+  font-family: var(--f-serif);
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 0.8rem;
+}
+
+.p-hero_sub {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 2;
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+}
+
+.p-hero_buttons {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.p-hero_scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 2;
+}
+
+.p-hero_scrollText {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.p-hero_scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* Why Budo セクション
+--------------------------------------------- */
+.p-whyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.p-whyCard {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 2rem 1.5rem;
+  transition: all 0.3s;
+}
+
+.p-whyCard:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+.p-whyCard_icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.p-whyCard_title {
+  font-family: var(--f-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.p-whyCard_desc {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.7;
+}
+
+/* 武道グリッド
+--------------------------------------------- */
+.p-budoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 1rem;
+}
+
+.p-budoCard {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.p-budoCard:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-3px);
+}
+
+.p-budoCard_icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.p-budoCard_jp {
+  font-family: var(--f-mincho);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.p-budoCard_en {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* 武士道と武道ページ
+--------------------------------------------- */
+.p-philGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.p-philCard {
+  background: var(--c-beige);
+  padding: 2.5rem;
+}
+
+.p-philCard_title {
+  font-family: var(--f-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.p-philCard_titleSub {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #999;
+  letter-spacing: 0.06em;
+  margin-top: 0.3rem;
+}
+
+.p-philCard_desc {
+  font-size: 0.8rem;
+  color: #666;
+  line-height: 1.9;
+}
+
+/* タイムライン
+--------------------------------------------- */
+.p-timeline {
+  display: grid;
+  gap: 0;
+  margin-top: 2rem;
+  border-left: 2px solid var(--c-copper);
+  padding-left: 2rem;
+}
+
+.p-timeline_item {
+  padding: 1.5rem 0;
+  position: relative;
+}
+
+.p-timeline_item::before {
+  content: "";
+  position: absolute;
+  left: -2.55rem;
+  top: 1.8rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-copper);
+  border: 2px solid var(--c-warm);
+}
+
+.l-section.--dark .p-timeline_item::before {
+  border-color: var(--c-dark);
+}
+
+.p-timeline_title {
+  font-family: var(--f-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.p-timeline_desc {
+  font-size: 0.78rem;
+  color: #888;
+  line-height: 1.7;
+}
+
+.l-section.--dark .p-timeline_desc {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* eSIMページ
+--------------------------------------------- */
+.p-simGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.p-simCard {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.p-simCard.--popular {
+  border: 2px solid var(--c-copper);
+  position: relative;
+  transform: scale(1.03);
+}
+
+.p-simCard.--popular::before {
+  content: "おすすめ";
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--c-copper);
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.8rem;
+}
+
+.p-simCard_name {
+  font-family: var(--f-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.p-simCard_price {
+  font-family: var(--f-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--c-copper);
+  margin-bottom: 0.3rem;
+}
+
+.p-simCard_priceSub {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #999;
+}
+
+.p-simCard_data {
+  font-size: 0.78rem;
+  color: #888;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.p-simCard_features {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.p-simCard_features li {
+  font-size: 0.72rem;
+  color: #666;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.p-simCard_features li::before {
+  content: "✓ ";
+  color: var(--c-copper);
+  font-weight: 600;
+}
+
+/* 武道村（ビジョン）ページ
+--------------------------------------------- */
+.p-visFeats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.p-visFeat {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.p-visFeat_icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.p-visFeat_title {
+  font-family: var(--f-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.p-visFeat_desc {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.7;
+}
+
+/* 予約フォームページ — ダークテーマ（TopPage準拠）
+--------------------------------------------- */
+.p-booking {
+  background: var(--c-navy);
+  color: #fff;
+  min-height: 100vh;
+  animation: pageIn 0.5s ease both;
+  position: relative;
+  font-family: "Shippori Mincho", serif;
+}
+
+/* 麻の葉模様（背景パターン） */
+.p-booking::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/images/bg_pattern.png");
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .3;
+}
+
+.p-booking > * {
+  position: relative;
+  z-index: 1;
+}
+
+.p-booking_wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2.5rem 5rem;
+}
+
+/* ヒーロー（メインビジュアル）— TopPage p-mv 準拠 */
+.p-booking_mv {
+  position: relative;
+  height: clamp(360px, 40vw, 500px);
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ロゴアイコン */
+.p-booking_mvIcon {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.p-booking_mvIconText {
+  font-family: var(--f-mincho);
+  font-size: 4rem;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0.9;
+}
+
+/* 縦書きナビゲーション */
+.p-booking_mvNav {
+  position: absolute;
+  left: 4rem;
+  top: 170px;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 0.5rem;
+  z-index: 5;
+}
+
+.p-booking_mvNavItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  text-decoration: none;
+  color: #fff;
+  transition: opacity 0.3s;
+}
+
+.p-booking_mvNavItem:hover {
+  opacity: 0.7;
+}
+
+.p-booking_mvNavItemJa {
+  writing-mode: vertical-rl;
+  font-family: var(--f-mincho);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.p-booking_mvNavItemLine {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  margin: 0.6rem 0;
+  flex-shrink: 0;
+}
+
+.p-booking_mvNavItemEn {
+  writing-mode: vertical-rl;
+  font-family: var(--f-mincho);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+/* 見出し（右寄せ） */
+.p-booking_mvHeading {
+  position: absolute;
+  top: 50%;
+  right: 10%;
+  transform: translateY(-50%);
+  text-align: right;
+  z-index: 3;
+}
+
+.p-booking_mvHeadingJa {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+.p-booking_mvHeadingEn {
+  display: block;
+  font-family: var(--f-serif);
+  font-size: clamp(1.2rem, 2.5vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.3rem;
+}
+
+.p-booking_mvHeadingLine {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  margin-top: 0.8rem;
+  margin-left: auto;
+}
+
+/* レイアウト */
+.p-booking_layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.p-booking_main {
+  min-width: 0;
+}
+
+/* セクション */
+.p-booking_section {
+  margin-bottom: 3rem;
+}
+
+/* セクション見出し（Figma準拠 — 番号付き日本語 + 英語 + 下線） */
+.p-booking_sectionHeader {
+  margin-bottom: 1.5rem;
+}
+
+.p-booking_sectionTitleJa {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.p-booking_sectionTitleEn {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(0.9rem, 1.5vw, 1.5rem);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.15rem;
+}
+
+.p-booking_sectionTitleLine {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  margin-top: 0.6rem;
+}
+
+/* フィルタータブ（Figma準拠 — 角丸ボタン、日英テキスト） */
+.p-booking_tabs {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.p-booking_tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  padding: 1rem 1.5rem;
+  border-radius: 6px;
+  background: #373953;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.p-booking_tab:hover {
+  background: #44466a;
+}
+
+.p-booking_tab.--active {
+  background: var(--c-copper);
+  border-color: var(--c-copper);
+}
+
+.p-booking_tabJa {
+  font-family: var(--f-mincho);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+.p-booking_tabLine {
+  display: block;
+  width: 80%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 0.3rem 0;
+}
+
+.p-booking_tabEn {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.p-booking_tab.--active .p-booking_tabEn {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* サイドバー */
+.p-booking_sidebar {
+  position: sticky;
+  top: 100px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.p-booking_sidebarTitleWrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.p-booking_sidebarTitleJa {
+  font-family: var(--f-mincho);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.p-booking_sidebarTitleEn {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+}
+
+.p-booking_sidebarTour {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.p-booking_sidebarTourIcon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: invert(1);
+  border-radius: 100vmax;
+}
+
+.p-booking_sidebarTourTitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.p-booking_sidebarTourMeta {
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.p-booking_sidebarRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  font-size: 0.78rem;
+}
+
+.p-booking_sidebarRowLabel {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.p-booking_sidebarRowValue {
+  font-weight: 500;
+}
+
+.p-booking_sidebarEmpty {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.3);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+/* 送信ボタン */
+.p-booking_submitBtn {
+  width: 100%;
+  padding: 1rem;
+  background: #c44b4b;
+  color: #fff;
+  border: none;
+  font-family: var(--f-mincho);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1.2rem;
+}
+
+.p-booking_submitBtn:hover:not(:disabled) {
+  background: #b34040;
+  transform: translateY(-1px);
+}
+
+.p-booking_submitBtn:disabled {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.25);
+  cursor: not-allowed;
+}
+
+.p-booking_validation {
+  font-size: 0.6rem;
+  color: #e88;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* ツアー選択カード（ダークテーマ）
+--------------------------------------------- */
+.p-tourSelectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.p-tourSelectItem {
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.25s;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.p-tourSelectItem:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.p-tourSelectItem.--selected {
+  border: 2px solid var(--c-copper);
+  background: rgba(196, 117, 59, 0.12);
+}
+
+.p-tourSelectItem_icon {
+  width: clamp(56px, 7vw, 100px);
+  height: clamp(56px, 7vw, 100px);
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: invert(1);
+  border-radius: 100vmax;
+}
+
+.p-tourSelectItem_body {
+  flex: 1;
+  min-width: 0;
+}
+
+.p-tourSelectItem_title {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.p-tourSelectItem_titleEn {
+  font-family: var(--f-mincho);
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.04em;
+  margin: 0 0 0.5rem;
+}
+
+.p-tourSelectItem_info {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.p-tourSelectItem_infoItem {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+}
+
+.p-tourSelectItem_infoText {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.p-tourSelectItem_infoEn {
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.04em;
+  margin-top: -0.1rem;
+}
+
+.p-tourSelectItem_price {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.95rem;
+  margin-top: 0.3rem;
+}
+
+.p-tourSelectItem_priceNum {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #c47787;
+}
+
+.p-tourSelectItem_unit {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.p-booking_sectionNote {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 1rem;
+}
+
+/* コーススケジュール表示
+--------------------------------------------- */
+.p-courseSchedule {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: slideUp 0.4s ease;
+}
+
+.p-courseSchedule_title {
+  font-family: var(--f-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--c-copper);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.p-courseSchedule_desc {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 1);
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+
+.p-courseSchedule_day {
+  margin-bottom: 1rem;
+}
+
+.p-courseSchedule_dayLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 1);
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.p-courseSchedule_list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.p-courseSchedule_item {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.3rem 0;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 1);
+  line-height: 1.6;
+}
+
+.p-courseSchedule_time {
+  flex-shrink: 0;
+  width: 3rem;
+  color: rgba(255, 255, 255, 1);
+  font-variant-numeric: tabular-nums;
+}
+
+.p-courseSchedule_label {
+  flex: 1;
+}
+
+/* 完了画面（予約ページ用）
+--------------------------------------------- */
+.p-booking_complete {
+  text-align: center;
+  padding: 4rem 2rem;
+  max-width: 640px;
+  margin: 0 auto;
+  animation: slideUp 0.6s ease;
+}
+
+.p-booking_completeIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--c-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 1.5rem;
+  animation: checkBounce 0.5s ease 0.2s both;
+}
+
+.p-booking_completeTitle {
+  font-family: var(--f-mincho);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.08em;
+}
+
+.p-booking_completeEmail {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.p-booking_completeId {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.4rem 1.2rem;
+  font-family: monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.p-booking_completeSummary {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.8rem;
+  margin: 0 auto;
+  max-width: 500px;
+}
+
+.p-booking_completeActions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 予約ページ内のコンポーネント上書き（ダークテーマ）
+--------------------------------------------- */
+.p-booking .c-filter_btn {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+}
+
+.p-booking .c-filter_btn:hover {
+  border-color: var(--c-copper);
+  color: var(--c-copper);
+}
+
+.p-booking .c-filter_btn.--active {
+  background: var(--c-copper);
+  color: #fff;
+  border-color: var(--c-copper);
+}
+
+.p-booking .c-formLabel {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.p-booking .c-formInput {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-family: "Shippori Mincho", serif;
+}
+
+.p-booking .c-formInput:focus {
+  border-color: var(--c-copper);
+}
+
+.p-booking .c-formInput::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.p-booking .c-formTextarea {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-family: "Shippori Mincho", serif;
+}
+
+.p-booking .c-formTextarea:focus {
+  border-color: var(--c-copper);
+}
+
+.p-booking .c-formTextarea::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.p-booking .c-guestSelector_btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.p-booking .c-guestSelector_btn:disabled {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.p-booking .c-guestSelector_display {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.p-booking .c-guestSelector_max {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.p-booking .c-simOption {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.p-booking .c-simOption.--selected {
+  border-color: var(--c-copper);
+  background: rgba(196, 117, 59, 0.12);
+}
+
+.p-booking .c-simOption_detail {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.p-booking .c-calendar_navBtn {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  background: transparent;
+}
+
+.p-booking .c-calendar_monthLabel {
+  color: #fff;
+}
+
+.p-booking .c-calendar_weekday {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.p-booking .c-calendar_dayNum {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.p-booking .c-calendar_dayNum.--selected {
+  color: #fff;
+}
+
+.p-booking .c-calendar_dayNum.--full {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.p-booking .c-calendar_day.--today {
+  background: rgba(196, 117, 59, 0.15);
+}
+
+.p-booking .c-calendar_legend {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.p-booking .c-calendar_legendItem {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.p-booking .c-timeSlots {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.p-booking .c-timeSlots_label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.p-booking .c-timeSlot {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.p-booking .c-timeSlot.--selected {
+  background: var(--c-copper);
+  border-color: var(--c-copper);
+  color: #fff;
+}
+
+/* =============================================
+   TopPage — Figmaデザイン準拠
+   ============================================= */
+
+/* ページ全体
+--------------------------------------------- */
+.p-top {
+  background-color: var(--c-navy);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.p-top::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/images/bg_pattern.png");
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .3;
+}
+
+.p-top > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* 詳しくみる（セクション間リンク） */
+.p-top_more {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 0;
+  cursor: pointer;
+}
+
+.p-top_moreJa {
+  font-family: var(--ff-mincho);
+  font-size: 2rem;
+  color: #fff;
+  letter-spacing: 0.12em;
+}
+
+.p-top_moreEn {
+  font-size: 1.25rem;
+  color: #fff;
+  letter-spacing: 0.12em;
+  margin-top: -0.2rem;
+}
+
+.p-top_moreLine {
+  display: block;
+  width: 320px;
+  height: 1px;
+  background: #fff;
+  margin-top: 0.3rem;
+}
+
+.p-top_moreArrow {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #c44b4b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  position: absolute;
+  right: calc(50% - 200px);
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.3s;
+}
+
+.p-top_more:hover .p-top_moreArrow {
+  transform: translateY(-50%) translateX(4px);
+}
+
+/* メインビジュアル (ヒーロー)
+--------------------------------------------- */
+.p-mv {
+  position: relative;
+  z-index: 2;
+  height: 100svh;
+  max-height: 852px;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.p-mv_photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80%;
+  height: 100%;
+  background: url("/images/mv_hero.webp") center center / cover no-repeat;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.p-mv_overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--c-navy) 0%,
+    rgba(63, 65, 91, 0.8) 25%,
+    rgba(63, 65, 91, 0.2) 50%,
+    transparent 70%
+  );
+}
+
+/* ロゴアイコン */
+.p-mv_icon {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.p-mv_iconText {
+  font-family: var(--f-mincho);
+  font-size: 4rem;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.p-mv_iconImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* SAMURAI SPIRIT 見出し */
+.p-mv_heading {
+  position: absolute;
+  left: 21%;
+  bottom: 4%;
+  z-index: 3;
+}
+
+.p-mv_headingLine1,
+.p-mv_headingLine2 {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(2rem, 5vw, 100px);
+  font-weight: 400;
+  line-height: 1.68;
+  color: #fff;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+/* 右側 縦書きバー */
+.p-mv_bars {
+  position: absolute;
+  right: clamp(0px, 20vw, 300px);
+  top: 0;
+  height: 100%;
+  z-index: 4;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 4px;
+}
+
+.p-mv_bar {
+  width: clamp(40px, 4.6vw, 67px);
+  background: rgba(79, 81, 113, 0.63);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.p-mv_bar.--right {
+  align-self: flex-start;
+  margin-top: 6%;
+}
+
+.p-mv_bar.--left {
+  align-self: flex-start;
+  margin-top: 23%;
+}
+
+.p-mv_barText {
+  writing-mode: vertical-rl;
+  font-family: "Tamanegi Kaisho", var(--f-mincho);
+  font-size: clamp(0.75rem, 1.4vw, 1.5rem);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: 0.16em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+/* 縦書きナビゲーション */
+.p-mv_nav {
+  position: absolute;
+  left: 4rem;
+  top: 40%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 0.5rem;
+  z-index: 5;
+}
+
+.p-mv_navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  text-decoration: none;
+  color: #fff;
+  transition: opacity 0.3s;
+}
+
+.p-mv_navItem:hover {
+  opacity: 0.7;
+}
+
+.p-mv_navItemJa {
+  writing-mode: vertical-rl;
+  font-family: var(--f-mincho);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.p-mv_navItemLine {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  margin: 0.6rem 0;
+  flex-shrink: 0;
+}
+
+.p-mv_navItemEn {
+  writing-mode: vertical-rl;
+  font-family: var(--f-mincho);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+/* 武道とは (About)
+--------------------------------------------- */
+.p-about {
+  max-width: 1200px;
+  margin: 200px auto 0;
+  padding: 5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* 日本語縦書きエリア */
+.p-about_ja {
+  writing-mode: vertical-rl;
+  padding: 2rem 0;
+  margin: 0 auto;
+}
+
+.p-about_jaTitle {
+  font-family: var(--f-mincho);
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.14;
+  margin: 0;
+  margin-left: 40px;
+  white-space: nowrap;
+  position: relative;
+  top: -100px;
+}
+
+.p-about_jaBracket {
+  font-size: 4rem;
+}
+
+.p-about_jaCol {
+  font-family: var(--f-mincho);
+  font-size: 32px;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  margin: 0;
+  padding: 0 0.35rem;
+}
+
+/* 英語エリア */
+.p-about_en {
+  writing-mode: horizontal-tb;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.p-about_enTitle {
+  font-family: var(--f-mincho);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin: 0 0 1.5rem;
+}
+
+.p-about_enBody {
+  font-family: var(--f-mincho);
+  font-size: 1rem;
+  line-height: 2;
+  color: rgba(255, 255, 255, 1);
+  margin: 0;
+  text-align: left;
+}
+
+.p-about_divider {
+  width: 100%;
+  max-width: 1130px;
+  margin: 3rem auto 0;
+  border: none;
+  border-top: 6px solid #fff;
+}
+
+/* ツアーについて（TopPage内）
+--------------------------------------------- */
+.p-topTour {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem 5rem;
+}
+
+.p-topTour_inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.p-topTour_ttl {
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.p-topTour_ttlJa {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.p-topTour_ttlEn {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(0.7rem, 1.2vw, 1rem);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 1);
+  margin-top: 0.3rem;
+}
+
+.p-topTour_block {
+  display: grid;
+  grid-template-columns: 468px 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.p-topTour_block.--reverse {
+  grid-template-columns: 1fr 468px;
+}
+
+.p-topTour_block.--reverse .p-topTour_blockImg {
+  order: 2;
+}
+
+.p-topTour_block.--reverse .p-topTour_blockText {
+  order: 1;
+}
+
+.p-topTour_blockImg {
+  width: 100%;
+  aspect-ratio: 468 / 336;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.p-topTour_blockTitle {
+  font-family: var(--f-mincho);
+  font-size: clamp(1rem, 2vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.p-topTour_blockDesc {
+  font-family: var(--f-mincho);
+  font-size: 0.85rem;
+  line-height: 2;
+  color: rgba(255, 255, 255, 1);
+  margin: 0;
+}
+
+.p-topTour_blockDescEn {
+  font-family: var(--f-mincho);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 1);
+  margin: 0.5rem 0 0;
+}
+
+/* 九つの武道 (Types)
+--------------------------------------------- */
+.p-type {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8rem 2.5rem 5rem;
+}
+
+.p-type_inner {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.p-type_ttl {
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.p-type_ttlJa {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.p-type_ttlEn {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(0.7rem, 1.2vw, 1rem);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 1);
+  margin-top: 0.3rem;
+}
+
+.p-type_grid {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 2.5rem 4rem;
+  justify-content: center;
+  justify-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.p-type_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.p-type_itemCircle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.p-type_item:hover .p-type_itemCircle {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.p-type_itemImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.p-type_itemName {
+  font-family: var(--f-mincho);
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+}
+
+.p-type_itemNameEn {
+  font-family: var(--f-mincho);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+}
+
+/* ページフッター
+--------------------------------------------- */
+.p-topFooter {
+  position: relative;
+  background: var(--c-navy);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 4rem 2.5rem 2rem;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.p-topFooter_inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.p-topFooter_logoWrap {
+  margin-bottom: 1rem;
+}
+
+.p-topFooter_icon {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.p-topFooter_nav {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.p-topFooter_navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.p-topFooter_navItem:hover {
+  opacity: 0.7;
+}
+
+.p-topFooter_navItemJa {
+  writing-mode: vertical-rl;
+  font-family: var(--f-mincho);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.p-topFooter_navItemLine {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  margin: 0.6rem 0;
+  flex-shrink: 0;
+}
+
+.p-topFooter_navItemEn {
+  writing-mode: vertical-rl;
+  font-family: var(--f-mincho);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+.p-topFooter_copy {
+  font-family: "ABeeZee", var(--f-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 2rem;
+}
+
+/* 右下の大きなロゴ背景 */
+.p-topFooter_bgIcon {
+  position: absolute;
+  right: -10%;
+  bottom: -20%;
+  width: 800px;
+  height: 800px;
+  background: url("/images/footer_bg_icon.webp") center / contain no-repeat;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* TopPage レスポンシブ
+--------------------------------------------- */
+@media (max-width: 1024px) {
+  .p-tour_block {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .p-tour_block.--reverse {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .p-type_itemCircle {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 768px) {
+  .p-mv {
+    height: 100svh;
+    max-height: none;
+  }
+
+  .p-mv_nav {
+    display: none;
+  }
+
+  .p-mv_heading {
+    left: 5%;
+    bottom: 5%;
+  }
+
+  .p-mv_photo {
+    width: 100%;
+    clip-path: none;
+  }
+
+  .p-mv_overlay {
+    background: linear-gradient(
+      to top,
+      rgba(30, 30, 50, 0.7) 0%,
+      rgba(30, 30, 50, 0.3) 40%,
+      transparent 70%
+    );
+  }
+
+  .p-mv_icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .p-mv_iconText {
+    font-size: 2.5rem;
+  }
+
+  .p-about_ja {
+    overflow-x: auto;
+  }
+
+  .p-about_jaTitle {
+    font-size: 3rem;
+  }
+
+  .p-about_jaBracket {
+    font-size: 3rem;
+  }
+
+  .p-about_jaCol {
+    font-size: 20px;
+  }
+
+  .p-tour_block,
+  .p-tour_block.--reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .p-tour_block.--reverse .p-tour_blockImg {
+    order: 0;
+  }
+
+  .p-tour_block.--reverse .p-tour_blockText {
+    order: 0;
+  }
+
+  .p-type_grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .p-type_grid .p-type_item:nth-child(7),
+  .p-type_grid .p-type_item:nth-child(8) {
+    grid-column: auto;
+    justify-self: center;
+    margin: 0;
+  }
+
+  .p-type_itemCircle {
+    width: 130px;
+    height: 130px;
+  }
+
+  .p-topFooter_nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ページ共通アニメーション
+--------------------------------------------- */
+.p-pageIn {
+  animation: pageIn 0.5s ease both;
+}
+
+.p-fadeUp {
+  animation: fadeUp 0.4s ease;
+}
+
+/* レスポンシブ
+--------------------------------------------- */
+@media (max-width: 768px) {
+  .p-booking_mv {
+    height: auto;
+    min-height: 300px;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .p-booking_mvNav {
+    display: none;
+  }
+
+  .p-booking_mvIcon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .p-booking_mvIconText {
+    font-size: 2.5rem;
+  }
+
+  .p-booking_mvHeading {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-top: 5rem;
+  }
+
+  .p-booking_mvHeadingLine {
+    margin: 0.8rem auto 0;
+  }
+
+  .p-booking_tabs {
+    gap: 0.4rem;
+  }
+
+  .p-booking_tab {
+    min-width: 0;
+    flex: 1;
+    padding: 0.8rem 0.6rem;
+  }
+
+  .p-booking_tabJa {
+    font-size: 0.9rem;
+  }
+
+  .p-booking_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .p-booking_sidebar {
+    position: static;
+  }
+
+  .p-philGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .p-hero_content {
+    padding: 1.5rem;
+  }
+
+  .p-tourSelectGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================
+   BudoPage — 武道の紹介ゾーン
+   ============================================= */
+
+/* ページ全体 */
+.p-budo {
+  background-color: var(--c-navy);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.p-budo::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/images/bg_pattern.png");
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .3;
+}
+
+.p-budo > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ヒーロー（メインビジュアル） */
+.p-budo_mv {
+  position: relative;
+  height: 100svh;
+  max-height: 852px;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.p-budo_mvPhoto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80%;
+  height: 100%;
+  background: url("/images/budo_hero.webp") center center / cover no-repeat;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.p-budo_mvOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--c-navy) 0%,
+    rgba(63, 65, 91, 0.8) 25%,
+    rgba(63, 65, 91, 0.2) 50%,
+    transparent 70%
+  );
+}
+
+.p-budo_mvTitle {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 3;
+}
+
+.p-budo_mvTitleJa {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.p-budo_mvTitleEn {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(0.9rem, 1.8vw, 1.5rem);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.3rem;
+}
+
+/* イントロ */
+.p-budo_intro {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2.5rem;
+  text-align: center;
+}
+
+.p-budo_introJa {
+  font-family: var(--f-mincho);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  line-height: 2.2;
+  letter-spacing: 0.08em;
+  margin: 0 0 2rem;
+}
+
+.p-budo_introEn {
+  font-family: "Shippori Mincho", serif;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* 各武道セクション */
+.p-budo_section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem 5rem;
+}
+
+/* セクションタイトル */
+.p-budo_sectionTtl {
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  max-width: 400px;
+  margin: 0 auto 2.5rem;
+}
+
+.p-budo_sectionTtlJa {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.p-budo_sectionTtlEn {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(0.7rem, 1.2vw, 1rem);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 1);
+  margin-top: 0.3rem;
+}
+
+/* 画像グリッド: 左に大きい画像1枚 + 右に小さい画像2枚縦積み */
+.p-budo_sectionImages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.p-budo_sectionImgLarge {
+  grid-row: 1 / 3;
+  aspect-ratio: 428 / 555;
+  background-color: rgba(255, 255, 255, 0.08);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.p-budo_sectionImgSmall {
+  aspect-ratio: 428 / 271;
+  background-color: rgba(255, 255, 255, 0.08);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* 説明文 */
+.p-budo_sectionDesc {
+  max-width: 750px;
+}
+
+.p-budo_sectionDescJa {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.9rem;
+  line-height: 2;
+  margin: 0 0 1rem;
+}
+
+.p-budo_sectionDescEn {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* BudoPage レスポンシブ */
+@media (max-width: 768px) {
+  .p-budo_mv {
+    height: 100svh;
+    max-height: none;
+  }
+
+  .p-budo_mvPhoto {
+    width: 100%;
+    clip-path: none;
+  }
+
+  .p-budo_mvOverlay {
+    background: linear-gradient(
+      to top,
+      rgba(30, 30, 50, 0.7) 0%,
+      rgba(30, 30, 50, 0.3) 40%,
+      transparent 70%
+    );
+  }
+
+  .p-budo_sectionImages {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .p-budo_sectionImgLarge {
+    grid-row: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .p-budo_sectionImgSmall {
+    aspect-ratio: 16 / 10;
+  }
+
+  .p-budo_section {
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .p-budo_intro {
+    padding: 3rem 1.5rem;
+  }
+}
+
+/* =============================================
+   InquiryPage — お問い合わせ
+   ============================================= */
+
+/* ページ全体 */
+.p-inquiry {
+  background-color: var(--c-navy);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  font-family: "Shippori Mincho", serif;
+}
+
+.p-inquiry::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/images/bg_pattern.png");
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .3;
+}
+
+.p-inquiry > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ヒーロー（メインビジュアル） */
+.p-inquiry_mv {
+  position: relative;
+  height: 100svh;
+  max-height: 852px;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.p-inquiry_mvPhoto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80%;
+  height: 100%;
+  background: url("/images/inquiry_hero.webp") center center / cover no-repeat;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.p-inquiry_mvOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--c-navy) 0%,
+    rgba(63, 65, 91, 0.8) 25%,
+    rgba(63, 65, 91, 0.2) 50%,
+    transparent 70%
+  );
+}
+
+.p-inquiry_mvTitle {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 3;
+}
+
+.p-inquiry_mvTitleJa {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.p-inquiry_mvTitleEn {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(0.9rem, 1.8vw, 1.5rem);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.3rem;
+}
+
+/* 本文エリア */
+.p-inquiry_body {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem 5rem;
+}
+
+.p-inquiry_lead {
+  font-family: var(--f-mincho);
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+  text-align: center;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.p-inquiry_leadEn {
+  font-size: clamp(0.75rem, 1vw, 0.85rem);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0.3rem 0 3rem;
+}
+
+/* フォーム */
+.p-inquiry_form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.p-inquiry_formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.p-inquiry_formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.p-inquiry_formLabel {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.p-inquiry_formInput {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--c-ink);
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.p-inquiry_formInput:focus {
+  border-color: var(--c-copper);
+}
+
+.p-inquiry_formTextarea {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--c-ink);
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.9rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.p-inquiry_formTextarea:focus {
+  border-color: var(--c-copper);
+}
+
+.p-inquiry_formActions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.p-inquiry_submitBtn {
+  min-width: 280px;
+  padding: 1rem 2rem;
+  background: var(--c-copper);
+  color: #fff;
+  border: none;
+  font-family: var(--f-mincho);
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.p-inquiry_submitBtn:hover:not(:disabled) {
+  background: var(--c-copperHover);
+  transform: translateY(-1px);
+}
+
+.p-inquiry_submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.p-inquiry_error {
+  text-align: center;
+  color: #e88;
+  font-size: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* 送信完了 */
+.p-inquiry_done {
+  text-align: center;
+  padding: 4rem 2rem;
+  animation: slideUp 0.6s ease;
+}
+
+.p-inquiry_doneIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--c-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 1.5rem;
+  animation: checkBounce 0.5s ease 0.2s both;
+}
+
+.p-inquiry_doneTitle {
+  font-family: var(--f-mincho);
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.p-inquiry_doneText {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  line-height: 2;
+  margin-bottom: 2rem;
+}
+
+/* InquiryPage レスポンシブ */
+@media (max-width: 768px) {
+  .p-inquiry_mv {
+    height: 100svh;
+    max-height: none;
+  }
+
+  .p-inquiry_mvPhoto {
+    width: 100%;
+    clip-path: none;
+  }
+
+  .p-inquiry_mvOverlay {
+    background: linear-gradient(
+      to top,
+      rgba(30, 30, 50, 0.7) 0%,
+      rgba(30, 30, 50, 0.3) 40%,
+      transparent 70%
+    );
+  }
+
+  .p-inquiry_body {
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .p-inquiry_formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .p-inquiry_submitBtn {
+    width: 100%;
+  }
+}
+
+/* =============================================
+   TourPage — ツアー紹介
+   ============================================= */
+.p-tour {
+  background-color: var(--c-navy);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.p-tour::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/images/bg_pattern.png");
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .3;
+}
+
+.p-tour > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ヒーロー（メインビジュアル） */
+.p-tour_mv {
+  position: relative;
+  height: 100svh;
+  max-height: 852px;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.p-tour_mvPhoto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80%;
+  height: 100%;
+  background: url("/images/inquiry_hero.webp") center center / cover no-repeat;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.p-tour_mvOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--c-navy) 0%,
+    rgba(63, 65, 91, 0.8) 25%,
+    rgba(63, 65, 91, 0.2) 50%,
+    transparent 70%
+  );
+}
+
+.p-tour_mvTitle {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 3;
+}
+
+.p-tour_mvTitleJa {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.p-tour_mvTitleEn {
+  display: block;
+  font-family: var(--f-mincho);
+  font-size: clamp(0.9rem, 1.8vw, 1.5rem);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.3rem;
+}
+
+/* イントロ */
+.p-tour_intro {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2.5rem;
+  text-align: center;
+}
+
+.p-tour_introJa {
+  font-family: var(--f-mincho);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  line-height: 2.2;
+  letter-spacing: 0.08em;
+  margin: 0 0 2rem;
+}
+
+.p-tour_introEn {
+  font-family: "Shippori Mincho", serif;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* 各コースセクション */
+.p-tour_section {
+  position: relative;
+  padding: 3rem max(2.5rem, calc((100% - 1350px) / 2)) 5rem;
+  background: #363953;
+}
+
+.p-tour_intro + .p-tour_section {
+  margin-top: 6vw;
+}
+
+.p-tour_section:last-of-type {
+  margin-bottom: 20vw;
+}
+
+.p-tour_section:last-of-type::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 6vw;
+  background: url("/images/wave_section_bottom.webp") center top / 100% 100% no-repeat;
+}
+
+.p-tour_intro + .p-tour_section::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 6vw;
+  background: url("/images/wave_section.webp") center bottom / 100% 100% no-repeat;
+}
+
+/* 上部：画像（左） + 情報（右） */
+.p-tour_sectionTop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* 画像2枚（重なり） */
+.p-tour_sectionImages {
+  position: relative;
+  aspect-ratio: 1 / 0.9;
+}
+
+.p-tour_sectionImgMain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 75%;
+  height: 70%;
+  background-size: cover;
+  background-position: center;
+}
+
+.p-tour_sectionImgSub {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 65%;
+  height: 55%;
+  background-size: cover;
+  background-position: center;
+  border: 3px solid #363953;
+}
+
+/* 右側：タイトル・日程・概要 */
+.p-tour_sectionInfo {
+  padding-top: 0.5rem;
+}
+
+.p-tour_sectionTtlJa {
+  font-family: var(--f-mincho);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.3rem;
+}
+
+.p-tour_sectionTtlEn {
+  font-family: var(--f-mincho);
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 0.8rem;
+}
+
+.p-tour_sectionDuration {
+  font-family: var(--f-mincho);
+  font-size: 1.2rem;
+  margin: 0 0 0.2rem;
+}
+
+.p-tour_sectionDurationEn {
+  font-family: var(--f-mincho);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 1.5rem;
+}
+
+.p-tour_sectionOverviewTtl {
+  font-family: var(--f-mincho);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0 0 1rem;
+}
+
+.p-tour_sectionDescJa {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.9rem;
+  line-height: 2;
+  margin: 0 0 1rem;
+}
+
+.p-tour_sectionDescEn {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* タイムテーブル（日本語 | 英語 2列） */
+.p-tour_timetable {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2rem 4rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.p-tour_timetableCol {
+  font-family: var(--f-mincho);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.p-tour_timetableColTtl {
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0 0 1rem;
+}
+
+.p-tour_timetableDay {
+  margin-bottom: 1rem;
+}
+
+.p-tour_timetableDay:last-child {
+  margin-bottom: 0;
+}
+
+.p-tour_timetableDayLabel {
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+}
+
+.p-tour_timetableItem {
+  display: flex;
+  gap: 0.8rem;
+  padding-left: 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.p-tour_timetableTime {
+  min-width: 3rem;
+  flex-shrink: 0;
+}
+
+/* 予約ボタン */
+.p-tour_sectionAction {
+  text-align: center;
+}
+
+.p-tour_sectionBtn {
+  display: inline-block;
+  padding: 0.9rem 3rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-family: var(--f-mincho);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.p-tour_sectionBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* TourPage レスポンシブ */
+@media (max-width: 768px) {
+  .p-tour_mv {
+    height: 100svh;
+    max-height: none;
+  }
+
+  .p-tour_mvPhoto {
+    width: 100%;
+    clip-path: none;
+  }
+
+  .p-tour_mvOverlay {
+    background: linear-gradient(
+      to top,
+      rgba(30, 30, 50, 0.7) 0%,
+      rgba(30, 30, 50, 0.3) 40%,
+      transparent 70%
+    );
+  }
+
+  .p-tour_sectionTop {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .p-tour_sectionImages {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .p-tour_timetable {
+    grid-template-columns: 1fr;
+  }
+}

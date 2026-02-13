@@ -1,0 +1,145 @@
+{
+  "courses": {
+    "1": {
+      "capacity": 10
+    },
+    "2": {
+      "capacity": 10
+    },
+    "3": {
+      "capacity": 10
+    }
+  },
+  "bookings": [
+    {
+      "id": "MLK9YI0Z",
+      "courseId": 1,
+      "date": "2026-02-13",
+      "name": "ta",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 10,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T02:34:48.899Z"
+    },
+    {
+      "id": "MLKA07U9",
+      "courseId": 1,
+      "date": "2026-02-14",
+      "name": "a",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 2,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T02:36:09.009Z"
+    },
+    {
+      "id": "MLKAAG3G",
+      "courseId": 1,
+      "date": "2026-02-14",
+      "name": "t",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 1,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T02:44:06.268Z"
+    },
+    {
+      "id": "MLKANCBG",
+      "courseId": 1,
+      "date": "2026-02-14",
+      "name": "ta",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 1,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T02:54:07.900Z"
+    },
+    {
+      "id": "MLKAQ8EY",
+      "courseId": 1,
+      "date": "2026-02-14",
+      "name": "s",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 1,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T02:56:22.810Z"
+    },
+    {
+      "id": "MLKAZAKM",
+      "courseId": 1,
+      "date": "2026-02-14",
+      "name": "鈴木翔和",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 1,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T03:03:25.510Z"
+    },
+    {
+      "id": "MLKB5JO3",
+      "courseId": 1,
+      "date": "2026-02-21",
+      "name": "t",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 1,
+      "createdAt": "2026-02-13T03:08:17.235Z"
+    },
+    {
+      "id": "MLKBE1IF",
+      "courseId": 1,
+      "date": "2026-02-15",
+      "name": "t",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 7,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T03:14:53.607Z"
+    },
+    {
+      "id": "MLKCT3E9",
+      "courseId": 1,
+      "date": "2026-02-16",
+      "name": "t",
+      "email": "s2511008@s.do-johodai.ac.jp",
+      "guests": 1,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T03:54:35.505Z"
+    },
+    {
+      "id": "MLKF7WYL",
+      "courseId": 1,
+      "date": "2026-02-16",
+      "name": "t",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 1,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T05:02:06.238Z"
+    },
+    {
+      "id": "MLKJVOFK",
+      "courseId": 2,
+      "date": "2026-02-28",
+      "name": "ta",
+      "email": "s2321170@s.do-johodai.ac.jp",
+      "guests": 1,
+      "createdAt": "2026-02-13T07:12:33.392Z"
+    },
+    {
+      "id": "MLKLETBF",
+      "courseId": 2,
+      "date": "2026-02-14",
+      "name": "鈴木翔和",
+      "email": "s2321010@s.do-johodai.ac.jp",
+      "guests": 1,
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T07:55:25.803Z"
+    },
+    {
+      "id": "MLKLNJJX",
+      "courseId": 3,
+      "date": "2026-03-18",
+      "name": "Jhon Chika",
+      "email": "chikazawa@do-johodai.ac.jp",
+      "guests": 1,
+      "phone": "110",
+      "note": "花粉症です。困ってます。助けてください。",
+      "sim": "Travel Basic",
+      "createdAt": "2026-02-13T08:02:13.053Z"
+    }
+  ]
+}
